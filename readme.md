@@ -1,32 +1,38 @@
 # Cloud Resume Challenge
 
-I'm building my resume website and hosting it on AWS as part of the Cloud Resume Challenge by Forrest Brazeal.
+I'm building my resume website as part of the [Cloud Resume Challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/).
 
-The goal is to get hands-on experience with AWS, Python, Terraform and CI/CD while building something practical.
+I'm using this project to get hands-on experience with AWS, Python, Terraform and CI/CD while learning how to build and deploy a cloud-based application.
 
-### Tech Stack
-- HTML, CSS and JavaScript
-- AWS (S3, CloudFront, Lambda, API Gateway, DynamoDB)
+## Challenge Progress
+
+- [ ] 1\. Certification
+- [x] 2\. HTML
+- [x] 3\. CSS
+- [ ] 4\. Static Website
+- [ ] 5\. HTTPS
+- [ ] 6\. DNS
+- [ ] 7\. JavaScript
+- [ ] 8\. Database
+- [ ] 9\. API
+- [ ] 10\. Python
+- [ ] 11\. Tests
+- [ ] 12\. Infrastructure as Code
+- [ ] 13\. Source Control
+- [ ] 14\. CI/CD (Back end)
+- [ ] 15\. CI/CD (Front end)
+- [ ] 16\. Blog post
+
+## Tech Stack
+
+- HTML, CSS, JavaScript
+- AWS
 - Python
 - Terraform
 - GitHub Actions
 
-### Progress
-- [x] Build the resume website using HTML and CSS
-- [x] Add JavaScript functionality
-- [x] Make the website responsive
-- [ ] Earn AWS certification
-- [ ] Host the website on S3
-- [ ] Configure HTTPS and a custom domain
-- [ ] Add a visitor counter using JavaScript
-- [ ] Connect the counter to DynamoDB through API Gateway and Lambda
-- [ ] Write Python unit tests
-- [ ] Provision infrastructure using Terraform
-- [ ] Set up CI/CD for frontend and backend
-- [ ] Write a blog post about the project
+## Author
 
-### Challenge
-[The Cloud Resume Challenge – AWS](https://cloudresumechallenge.dev/docs/the-challenge/aws/)
+**Mehtab Khan**
 
-### Author
-**Mehtab Khan** · [GitHub](https://github.com/khanmehtab276)
+[GitHub](https://github.com/khanmehtab276)
