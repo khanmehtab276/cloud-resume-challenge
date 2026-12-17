@@ -1,0 +1,932 @@
+/* ==============================
+   1. DESIGN SETTINGS
+   Change these variables to adjust
+   the website's colours and width.
+================================ */
+
+:root {
+    --bg: #080d16;
+    --bg-soft: #0d1522;
+    --card: #111c2b;
+    --card-hover: #152235;
+    --text: #edf3f7;
+    --muted: #9aa9b8;
+    --green: #27d3a2;
+    --green-soft: rgba(39, 211, 162, 0.12);
+    --line: rgba(148, 163, 184, 0.16);
+    --container: 1120px;
+}
+
+/* ==============================
+   2. BASIC RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(var(--container), 88%);
+    margin: 0 auto;
+}
+
+.accent {
+    color: var(--green);
+}
+
+.eyebrow {
+    color: var(--green);
+    font-family: "DM Mono", monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.13em;
+    font-weight: 500;
+}
+
+/* ==============================
+   3. HEADER AND NAVIGATION
+================================ */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 13, 22, 0.88);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+}
+
+.nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    font-family: "DM Mono", monospace;
+    font-size: 1.25rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.brand-mark,
+.brand-dollar {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.nav-links a {
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-links .nav-cta {
+    color: var(--green);
+    border: 1px solid rgba(39, 211, 162, 0.35);
+    border-radius: 7px;
+    padding: 9px 14px;
+}
+
+.nav-cta span {
+    margin-left: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin: 4px auto;
+    background: var(--text);
+    transition: transform 0.2s ease;
+}
+
+/* ==============================
+   4. HERO SECTION
+================================ */
+
+.hero {
+    min-height: 690px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+        radial-gradient(ellipse at 75% 35%, rgba(39, 211, 162, 0.11), transparent 34%),
+        linear-gradient(135deg, #080d16 10%, #0c1724 100%);
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: 8%;
+    top: 15%;
+    border-radius: 50%;
+    background: rgba(39, 211, 162, 0.08);
+    filter: blur(90px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 90px;
+    padding-bottom: 100px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    margin-bottom: 38px;
+    border: 1px solid rgba(39, 211, 162, 0.25);
+    border-radius: 30px;
+    background: var(--green-soft);
+    color: #a6f3dc;
+    font-family: "DM Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+.hero .eyebrow {
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6.6rem);
+    line-height: 1.03;
+    letter-spacing: -0.065em;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    max-width: 780px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.55rem);
+    line-height: 1.25;
+    font-weight: 500;
+    color: #c7d2de;
+}
+
+.hero h2 span {
+    color: var(--green);
+}
+
+.hero-copy {
+    max-width: 650px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.hero-actions,
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    background: var(--green);
+    color: #06140f;
+}
+
+.button-primary:hover {
+    background: #55e5bd;
+}
+
+.button-quiet,
+.button-outline {
+    color: var(--text);
+    border-color: var(--line);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.button-quiet:hover,
+.button-outline:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.hero-tech {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 70px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: "DM Mono", monospace;
+    font-size: 0.75rem;
+}
+
+.hero-tech>span {
+    margin-right: 10px;
+    color: #68798b;
+    letter-spacing: 0.1em;
+}
+
+.hero-tech i {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-style: normal;
+}
+
+.scroll-cue {
+    position: absolute;
+    bottom: 25px;
+    right: 6%;
+    color: #718195;
+    font-family: "DM Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+}
+
+.scroll-cue span {
+    color: var(--green);
+    margin-left: 8px;
+}
+
+/* ==============================
+   5. SHARED SECTION STYLES
+================================ */
+
+.section {
+    padding: 105px 0;
+}
+
+.section h2 {
+    margin-top: 10px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 42px;
+}
+
+.section-intro {
+    max-width: 390px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ==============================
+   6. ABOUT
+================================ */
+
+.about-section {
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--line);
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 80px;
+}
+
+.about-copy {
+    max-width: 650px;
+}
+
+.about-copy p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.about-copy .lead {
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.about-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px 15px;
+    border: 1px solid rgba(39, 211, 162, 0.2);
+    border-radius: 7px;
+    color: #b6c8d2;
+    background: var(--green-soft);
+    font-size: 0.85rem;
+}
+
+.note-icon {
+    color: var(--green);
+    font-size: 1.2rem;
+}
+
+/* ==============================
+   7. SKILLS
+================================ */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 27px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(39, 211, 162, 0.4);
+    background: var(--card-hover);
+}
+
+.skill-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-family: "DM Mono", monospace;
+    font-size: 1.15rem;
+}
+
+.icon-cloud {
+    color: #f6a94b;
+    background: rgba(246, 169, 75, 0.1);
+}
+
+.icon-infra {
+    color: #6bc8ee;
+    background: rgba(107, 200, 238, 0.1);
+}
+
+.icon-code {
+    color: #c49af4;
+    background: rgba(196, 154, 244, 0.1);
+}
+
+.icon-network {
+    color: #72d7b6;
+}
+
+.skill-card h3 {
+    margin-bottom: 8px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.15rem;
+}
+
+.skill-card p {
+    min-height: 52px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.tag-list span {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(5, 10, 18, 0.35);
+    color: #b8c5d1;
+    font-family: "DM Mono", monospace;
+    font-size: 0.68rem;
+}
+
+.skills-footnote,
+.project-note {
+    margin-top: 22px;
+    color: #718195;
+    font-size: 0.8rem;
+}
+
+/* ==============================
+   8. PROJECTS
+================================ */
+
+.projects-section {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.project-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--card);
+}
+
+.project-visual {
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    padding: 35px;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(39, 211, 162, 0.12), transparent 65%),
+        #0b1420;
+    border-right: 1px solid var(--line);
+}
+
+.terminal-window {
+    width: 100%;
+    max-width: 390px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 9px;
+    background: #080e17;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+.terminal-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.terminal-top>span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ed6a5e;
+}
+
+.terminal-top>span:nth-child(2) {
+    background: #e9bd4f;
+}
+
+.terminal-top>span:nth-child(3) {
+    background: #61c454;
+}
+
+.terminal-top small {
+    margin-left: auto;
+    color: #7f8da0;
+    font-family: "DM Mono", monospace;
+    font-size: 0.65rem;
+}
+
+.terminal-body {
+    padding: 22px;
+    color: #cbd5e1;
+    font-family: "DM Mono", monospace;
+    font-size: 0.72rem;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+}
+
+.terminal-body b,
+.terminal-green {
+    color: var(--green);
+}
+
+.terminal-muted {
+    color: #8190a2;
+}
+
+.terminal-status {
+    color: #7fd8b8;
+}
+
+.project-info {
+    padding: 42px;
+    align-self: center;
+}
+
+.project-label {
+    color: var(--green);
+    font-family: "DM Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+.project-info h3 {
+    margin: 12px 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 2rem;
+}
+
+.project-info>p {
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+.project-tags {
+    margin: 23px 0;
+}
+
+.text-link {
+    display: inline-flex;
+    gap: 10px;
+    color: var(--green);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: #8af0d0;
+}
+
+/* ==============================
+   9. EDUCATION
+================================ */
+
+.education-layout {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 70px;
+}
+
+.education-card {
+    position: relative;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 35px;
+    left: -7px;
+    width: 13px;
+    height: 13px;
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(39, 211, 162, 0.15);
+}
+
+.education-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--green);
+    font-family: "DM Mono", monospace;
+    font-size: 0.7rem;
+}
+
+.education-badge {
+    padding: 5px 9px;
+    border: 1px solid rgba(39, 211, 162, 0.25);
+    border-radius: 5px;
+    background: var(--green-soft);
+}
+
+.education-card h3 {
+    margin-top: 20px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.4rem;
+}
+
+.education-card h4 {
+    margin-top: 4px;
+    color: var(--green);
+    font-weight: 500;
+}
+
+.education-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ==============================
+   10. CONTACT
+================================ */
+
+.contact-section {
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(39, 211, 162, 0.1), transparent 55%),
+        var(--bg-soft);
+    border-top: 1px solid var(--line);
+}
+
+.contact-inner {
+    max-width: 760px;
+}
+
+.contact-inner h2 {
+    margin-top: 18px;
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+}
+
+.contact-inner>p:not(.eyebrow) {
+    max-width: 590px;
+    margin: 20px auto 0;
+    color: var(--muted);
+}
+
+.contact-actions {
+    justify-content: center;
+}
+
+/* ==============================
+   11. FOOTER
+================================ */
+
+.footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    background: #060a11;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer p {
+    color: #718195;
+    font-size: 0.76rem;
+}
+
+/* ==============================
+   12. TABLET LAYOUT
+================================ */
+
+@media (max-width: 850px) {
+    .nav-links {
+        gap: 17px;
+        font-size: 0.82rem;
+    }
+
+    .about-layout,
+    .education-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .project-card {
+        grid-template-columns: 1fr;
+    }
+
+    .project-visual {
+        min-height: 280px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+}
+
+/* ==============================
+   13. MOBILE LAYOUT
+================================ */
+
+@media (max-width: 650px) {
+    .container {
+        width: min(100% - 36px, var(--container));
+    }
+
+    .nav {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 6% 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #0b1420;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+    }
+
+    .nav-links .nav-cta {
+        margin-top: 8px;
+        padding: 10px 13px;
+        text-align: center;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding-top: 85px;
+        padding-bottom: 95px;
+    }
+
+    .status-pill {
+        font-size: 0.58rem;
+        margin-bottom: 30px;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.2rem, 15vw, 5rem);
+    }
+
+    .hero-copy {
+        font-size: 0.95rem;
+    }
+
+    .hero-tech {
+        margin-top: 48px;
+        gap: 8px;
+    }
+
+    .hero-tech>span {
+        width: 100%;
+    }
+
+    .scroll-cue {
+        display: none;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .section-top {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .section-intro {
+        margin-top: 15px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card p {
+        min-height: 0;
+    }
+
+    .project-visual {
+        min-height: 250px;
+        padding: 20px;
+    }
+
+    .project-info {
+        padding: 27px 23px;
+    }
+
+    .project-info h3 {
+        font-size: 1.65rem;
+    }
+
+    .education-card {
+        padding: 24px;
+    }
+
+    .education-meta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .contact-actions {
+        flex-direction: column;
+    }
+
+    .contact-actions .button {
+        width: 100%;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Respect users who prefer less animation. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
