@@ -6,20 +6,29 @@ I'm using this project to get hands-on experience with AWS, Python, Terraform an
 
 ## Challenge Progress
 
-- [x] 1\. HTML
-- [x] 2\. CSS
-- [x] 3\. Static Website
-- [x] 4\. HTTPS
-- [ ] 5\. JavaScript
-- [ ] 6\. Database
-- [ ] 7\. API
-- [ ] 8\. Python
-- [ ] 9\. Tests
-- [ ] 10\. Infrastructure as Code
-- [x] 11\. Source Control
-- [ ] 12\. CI/CD (Back end)
-- [ ] 13\. CI/CD (Front end)
-- [ ] 14\. Blog post
+- [ ] 1. ~~Certification~~ *(Prioritized hands-on architectural implementation and IaC over exam credentials)*
+- [x] 2. HTML
+- [x] 3. CSS
+- [x] 4. Static Website
+- [x] 5. HTTPS
+- [ ] 6. ~~DNS~~ *(Skipped to keep recurring pay-as-you-go costs at $0; served via default CloudFront URL)*
+- [x] 7. JavaScript
+- [ ] 8. Database
+- [ ] 9. API
+- [ ] 10. Python
+- [ ] 11. Tests
+- [ ] 12. Infrastructure as Code
+- [x] 13. Source Control
+- [ ] 14. CI/CD (Back end)
+- [ ] 15. CI/CD (Front end)
+- [ ] 16. Blog post
+
+# Cost Optimization (FinOps)
+
+- Pay-As-You-Go Target: Engineered on a post-Free Tier AWS account to keep recurring costs near $0.00/month.
+- Serverless & Teardown: Paired a pay-per-request stack (S3, Lambda, DynamoDB) with terraform destroy workflows to eliminate idle compute.
+- Zero Fixed DNS Fees: Used default CloudFront HTTPS endpoints instead of custom DNS/Route 53 to avoid fixed monthly charges.
+- Practical Focus: Prioritized hands-on IaC execution over paid certifications.
 
 ## Tech Stack
 
