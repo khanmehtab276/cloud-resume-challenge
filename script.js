@@ -27,7 +27,6 @@ if (yearElement) {
 // Visitor counter
 const visitorCountElement = document.querySelector("#visitor-count");
 
-// We'll add the API Gateway URL after creating the backend.
 const API_URL = "https://9oar6dgkh1.execute-api.ap-south-1.amazonaws.com/visitors";
 
 async function updateVisitorCount() {
