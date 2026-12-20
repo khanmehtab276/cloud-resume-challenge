@@ -16,7 +16,7 @@ I'm using this project to get hands-on experience with AWS, Python, Terraform an
 - [x] 8. Database
 - [x] 9. API
 - [x] 10. Python
-- [ ] 11. Tests
+- [x] 11. Tests
 - [ ] 12. Infrastructure as Code
 - [x] 13. Source Control
 - [ ] 14. CI/CD (Back end)
