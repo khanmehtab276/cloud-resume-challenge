@@ -13,9 +13,9 @@ I'm using this project to get hands-on experience with AWS, Python, Terraform an
 - [x] 5. HTTPS
 - [ ] 6. ~~DNS~~ *(Skipped to keep recurring pay-as-you-go costs at $0; served via default CloudFront URL)*
 - [x] 7. JavaScript
-- [ ] 8. Database
-- [ ] 9. API
-- [ ] 10. Python
+- [x] 8. Database
+- [x] 9. API
+- [x] 10. Python
 - [ ] 11. Tests
 - [ ] 12. Infrastructure as Code
 - [x] 13. Source Control
